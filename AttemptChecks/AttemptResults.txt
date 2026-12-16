@@ -1,0 +1,159 @@
+QuizMaster - API integration checks 
+PASS  Migrations applied to temporary database
+PASS  POST Auth/login -> 200 (expected 200)
+PASS  POST Auth/register -> 200 (expected 200)
+PASS  POST Auth/register -> 200 (expected 200)
+PASS  POST Auth/register -> 200 (expected 200)
+PASS  POST Auth/login -> 200 (expected 200)
+PASS  PUT Auth/profile -> 200 (expected 200)
+PASS  GET Auth/profile -> 200 (expected 200)
+PASS  GET Auth/users -> 200 (expected 200)
+PASS  PUT Auth/users/75c1fad3-b3ab-4eb9-b3a2-08df5ba54b57/role -> 200 (expected 200)
+PASS  PUT Auth/users/aeeab65c-94ed-419a-b3a4-08df5ba54b57/role -> 200 (expected 200)
+PASS  POST Auth/login -> 200 (expected 200)
+PASS  POST Auth/login -> 200 (expected 200)
+PASS  GET Auth/users -> 403 (expected 403)
+PASS  GET Courses -> 401 (expected 401)
+PASS  POST Courses -> 201 (expected 201)
+PASS  Instructor name
+PASS  GET Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3 -> 200 (expected 200)
+PASS  PUT Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3 -> 200 (expected 200)
+PASS  POST Courses -> 201 (expected 201)
+PASS  DELETE Courses/426b52a7-1bbb-4011-be53-61a2061bb0e0 -> 200 (expected 200)
+PASS  GET Courses/426b52a7-1bbb-4011-be53-61a2061bb0e0 -> 404 (expected 404)
+PASS  GET Courses -> 200 (expected 200)
+PASS  Course list hides join code from nonmembers
+PASS  POST Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3/quizzes -> 403 (expected 403)
+PASS  POST Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3/quizzes -> 200 (expected 200)
+PASS  PUT Quizzes/cd8be414-2a4f-4d1d-b960-5f67c2d2bb26 -> 200 (expected 200)
+PASS  DELETE Quizzes/cd8be414-2a4f-4d1d-b960-5f67c2d2bb26 -> 204 (expected 204)
+PASS  GET Quizzes/cd8be414-2a4f-4d1d-b960-5f67c2d2bb26 -> 404 (expected 404)
+PASS  POST Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3/quizzes -> 400 (expected 400)
+PASS  POST Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3/quizzes -> 200 (expected 200)
+Policy check: student before enrollment
+PASS  GET Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb -> 403 (expected 403)
+PASS  GET Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3/quizzes -> 403 (expected 403)
+PASS  POST Enrollments/join -> 200 (expected 200)
+PASS  POST Enrollments/join -> 400 (expected 400)
+PASS  GET Enrollments/my-courses -> 200 (expected 200)
+PASS  Enrollment persisted
+PASS  GET Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb -> 200 (expected 200)
+PASS  GET Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/questions -> 403 (expected 403)
+Policy check: a different instructor should receive 403
+PASS  GET Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/questions -> 403 (expected 403)
+PASS  POST Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/questions -> 400 (expected 400)
+PASS  POST Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/questions -> 400 (expected 400)
+PASS  POST Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/questions -> 201 (expected 201)
+PASS  POST Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/questions -> 201 (expected 201)
+PASS  POST Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/questions -> 400 (expected 400)
+PASS  GET Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/questions -> 200 (expected 200)
+PASS  Question order and sum of returned points
+PASS  GET Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb -> 200 (expected 200)
+PASS  Quiz question count
+PASS  GET Questions/d426bbac-f373-48a5-96a7-b26253dd196d -> 404 (expected 404)
+PASS  PUT Questions/d426bbac-f373-48a5-96a7-b26253dd196d -> 200 (expected 200)
+PASS  GET Questions/d426bbac-f373-48a5-96a7-b26253dd196d -> 200 (expected 200)
+PASS  Question and options updated
+PASS  DELETE Questions/d426bbac-f373-48a5-96a7-b26253dd196d -> 204 (expected 204)
+PASS  GET Questions/d426bbac-f373-48a5-96a7-b26253dd196d -> 404 (expected 404)
+PASS  POST Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/questions -> 400 (expected 400)
+PASS  DELETE Questions/e3c0604f-c084-4e86-8e24-5b347ebdeb26 -> 400 (expected 400)
+PASS  PATCH Auth/users/33490cc7-25ec-4c3d-b3a3-08df5ba54b57/status -> 200 (expected 200)
+Policy check: token issued before deactivation
+PASS  GET Auth/profile -> 401 (expected 401)
+BASELINE   59 passed | 0 failed
+PASS  PATCH Auth/users/33490cc7-25ec-4c3d-b3a3-08df5ba54b57/status -> 200 (expected 200)
+PASS  GET Auth/profile -> 401 (expected 401)
+PASS  POST Auth/login -> 200 (expected 200)
+PASS  Unique model index on attempt and question
+PASS  POST Auth/register -> 200 (expected 200)
+SECTION  Access, timing and quiz configuration
+PASS  POST Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3/quizzes -> 400 (expected 400)
+PASS  POST Quizzes/a12d547b-8970-4c14-ae83-3d071236a2fb/start -> 400 (expected 400)
+PASS  POST Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3/quizzes -> 200 (expected 200)
+PASS  Configured attempt limit: Past quiz
+PASS  POST Quizzes/3d256d8c-0a5b-4085-98ca-1f9c80ced9e7/questions -> 201 (expected 201)
+PASS  POST Quizzes/3d256d8c-0a5b-4085-98ca-1f9c80ced9e7/start -> 400 (expected 400)
+PASS  POST Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3/quizzes -> 200 (expected 200)
+PASS  Configured attempt limit: Weighted quiz
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/start -> 400 (expected 400)
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/questions -> 201 (expected 201)
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/questions -> 201 (expected 201)
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/questions -> 201 (expected 201)
+PASS  GET Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2 -> 200 (expected 200)
+PASS  Three questions worth 10 points
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/start -> 401 (expected 401)
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/start -> 403 (expected 403)
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/start -> 403 (expected 403)
+PASS  GET Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/results -> 403 (expected 403)
+PASS  GET Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/results -> 403 (expected 403)
+PASS  GET Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/results -> 200 (expected 200)
+PASS  Empty report
+SECTION  Start, resume, isolation and saved answers
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/start -> 200 (expected 200)
+PASS  First attempt with server timer
+PASS  Questions delivered without answer key
+PASS  PUT Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2 -> 400 (expected 400)
+PASS  GET Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/result -> 400 (expected 400)
+PASS  POST Enrollments/join -> 200 (expected 200)
+PASS  GET Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de -> 403 (expected 403)
+PASS  PUT Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/answers -> 403 (expected 403)
+PASS  POST Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/submit -> 403 (expected 403)
+PASS  PUT Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/answers -> 400 (expected 400)
+PASS  PUT Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/answers -> 400 (expected 400)
+PASS  PUT Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/answers -> 200 (expected 200)
+PASS  First save
+PASS  PUT Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/answers -> 200 (expected 200)
+PASS  Change answer without duplicating it
+PASS  PUT Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/answers -> 200 (expected 200)
+PASS  GET Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de -> 200 (expected 200)
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/start -> 200 (expected 200)
+PASS  Restore answers and preserve original deadline
+PASS  Restore answers and preserve original deadline
+PASS  Exactly two saved rows for two answered questions
+SECTION  Weighted grading, repeat submission, reports and maximum attempts
+PASS  POST Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/submit -> 200 (expected 200)
+PASS  5/10: one correct, one wrong, one skipped
+PASS  POST Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/submit -> 200 (expected 200)
+PASS  GET Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/result -> 200 (expected 200)
+PASS  Repeated submission preserves timestamp and score
+PASS  GET Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/result -> 403 (expected 403)
+PASS  PUT Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de/answers -> 400 (expected 400)
+PASS  GET Attempts/e375d0b0-90a1-4f73-8a5e-703333eac0de -> 400 (expected 400)
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/start -> 200 (expected 200)
+PASS  New attempt starts with no saved answers
+PASS  PUT Attempts/35982189-12ea-4298-be4e-dd96fc128f84/answers -> 200 (expected 200)
+PASS  PUT Attempts/35982189-12ea-4298-be4e-dd96fc128f84/answers -> 200 (expected 200)
+PASS  PUT Attempts/35982189-12ea-4298-be4e-dd96fc128f84/answers -> 200 (expected 200)
+PASS  POST Attempts/35982189-12ea-4298-be4e-dd96fc128f84/submit -> 200 (expected 200)
+PASS  Full marks
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/start -> 400 (expected 400)
+PASS  GET Attempts/my-results -> 200 (expected 200)
+PASS  Both results in student history
+PASS  GET Attempts/my-results -> 200 (expected 200)
+PASS  No other student's results in history
+PASS  GET Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/results -> 200 (expected 200)
+PASS  Report counts attempts separately from students
+PASS  DELETE Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2 -> 400 (expected 400)
+SECTION  Concurrent start, cutoff and background submission
+PASS  Two concurrent starts share one attempt
+PASS  POST Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/start -> 200 (expected 200)
+PASS  PUT Attempts/60e5510b-f534-4fe1-9be0-e4242594c962/answers -> 200 (expected 200)
+PASS  Simulated elapsed time for the background job
+PASS  PUT Attempts/60e5510b-f534-4fe1-9be0-e4242594c962/answers -> 400 (expected 400)
+WAIT  Polling temporary SQL database for up to 70 seconds
+PASS  Worker finalized saved answers at the deadline without a result request
+PASS  GET Attempts/60e5510b-f534-4fe1-9be0-e4242594c962/result -> 200 (expected 200)
+PASS  Expired result is 3/10
+PASS  GET Quizzes/30392141-19bd-439e-bfc0-7813bb68d8a2/results -> 200 (expected 200)
+PASS  Report includes the automatically graded attempt
+PASS  POST Courses/1bdfc172-0fc2-4d75-9c36-69dec33a1bd3/quizzes -> 200 (expected 200)
+PASS  Configured attempt limit: Course cutoff
+PASS  POST Quizzes/1016816e-74b5-419f-9bc3-c70e1af34fe7/questions -> 201 (expected 201)
+PASS  POST Quizzes/1016816e-74b5-419f-9bc3-c70e1af34fe7/start -> 200 (expected 200)
+PASS  Quiz end caps the 30-minute timer
+PASS  POST Attempts/294ace66-354c-4d7c-91a7-6431b481f29b/submit -> 200 (expected 200)
+PASS  Empty submission is graded zero
+PASS  POST Quizzes/1016816e-74b5-419f-9bc3-c70e1af34fe7/start -> 400 (expected 400)
+ATTEMPTS   88 passed | 0 failed
+RESULT   147 passed | 0 failed or blocked
