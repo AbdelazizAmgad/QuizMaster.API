@@ -31,6 +31,11 @@ namespace QuizMaster.API.Data
         public DbSet<Attempt> Attempts { get; set; }
 
         public DbSet<AttemptAnswer> AttemptAnswers { get; set; }
+        internal IQueryable<Quiz> QuizForUpdate(Guid quizId)
+        {
+            return Quizzes.FromSqlInterpolated(
+                $"SELECT * FROM [Quizzes] WITH (UPDLOCK, HOLDLOCK) WHERE [Id] = {quizId}");
+        }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

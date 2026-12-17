@@ -13,7 +13,7 @@ namespace QuizMaster.API.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("20261216115637_init")]
-    partial class init
+    partial class initialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

@@ -23,13 +23,11 @@ namespace QuizMaster.API.Areas.Quizzes.Services
             CreateQuestionRequest request,
             Guid instructorId)
         {
-            await using var transaction = await _context.Database
-                .BeginTransactionAsync(IsolationLevel.Serializable);
+            await using var transaction = await _context.Database.BeginTransactionAsync();
 
             await ValidateQuizOwnershipAsync(quizId, instructorId);
-
+            await LockQuizAsync(quizId);
             await EnsureQuizIsEditableAsync(quizId);
-
             await ValidateDisplayOrderAsync(
                 quizId,
                 request.DisplayOrder);
@@ -102,8 +100,7 @@ namespace QuizMaster.API.Areas.Quizzes.Services
             UpdateQuestionRequest request,
             Guid instructorId)
         {
-            await using var transaction = await _context.Database
-                .BeginTransactionAsync(IsolationLevel.Serializable);
+            await using var transaction = await _context.Database.BeginTransactionAsync();
 
             var question = await GetOwnedQuestionAsync(
                 questionId,
@@ -145,8 +142,7 @@ namespace QuizMaster.API.Areas.Quizzes.Services
             Guid questionId,
             Guid instructorId)
         {
-            await using var transaction = await _context.Database
-                .BeginTransactionAsync(IsolationLevel.Serializable);
+            await using var transaction = await _context.Database.BeginTransactionAsync();
 
             var question = await GetOwnedQuestionAsync(
                 questionId,
@@ -188,20 +184,33 @@ namespace QuizMaster.API.Areas.Quizzes.Services
 
         // Get Question And Validate Ownership
         private async Task<Question> GetOwnedQuestionAsync(
-            Guid questionId,
-            Guid instructorId)
+    Guid questionId,
+    Guid instructorId)
         {
-            var question = await _context.Set<Question>()
+            var quizId = await _context.Questions
+                .Where(q => q.Id == questionId &&
+                            q.Quiz!.Course!.InstructorId == instructorId)
+                .Select(q => (Guid?)q.QuizId)
+                .FirstOrDefaultAsync();
+
+            if (quizId is null)
+                throw new KeyNotFoundException("Question not found.");
+
+            await LockQuizAsync(quizId.Value);
+
+            return await _context.Questions
                 .Include(q => q.Options)
-                .FirstOrDefaultAsync(q =>
-                    q.Id == questionId &&
-                    q.Quiz!.Course!.InstructorId == instructorId);
+                .FirstOrDefaultAsync(q => q.Id == questionId)
+                ?? throw new KeyNotFoundException("Question not found.");
+        }
+        private async Task LockQuizAsync(Guid quizId)
+        {
+            var quiz = await _context.QuizForUpdate(quizId)
+                .AsNoTracking()
+                .FirstOrDefaultAsync();
 
-            if (question == null)
-                throw new KeyNotFoundException(
-                    "Question not found.");
-
-            return question;
+            if (quiz is null)
+                throw new KeyNotFoundException("Quiz not found.");
         }
 
         // Prevent Changes After Attempts

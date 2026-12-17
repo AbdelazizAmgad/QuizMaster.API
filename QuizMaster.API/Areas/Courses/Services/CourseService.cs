@@ -4,6 +4,7 @@ using QuizMaster.API.Areas.Courses.DTOs.Responses;
 using QuizMaster.API.Data;
 using QuizMaster.API.Models;
 using QuizMaster.API.Utilities.Exceptions;
+using Microsoft.Data.SqlClient;
 
 namespace QuizMaster.API.Areas.Courses.Services
 {
@@ -103,7 +104,16 @@ namespace QuizMaster.API.Areas.Courses.Services
 
             _context.Courses.Remove(course);
 
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }catch (DbUpdateException ex) when (ex.InnerException is SqlException
+            {
+                Number: 547
+            })
+            {
+                throw new ConflictException("Cannot delete a course that has enrollments or quizzes.", ex);
+            }
         }
 
         // Course Projection

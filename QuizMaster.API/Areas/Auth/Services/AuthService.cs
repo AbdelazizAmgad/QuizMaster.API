@@ -4,18 +4,22 @@ using QuizMaster.API.Areas.Auth.DTOs.Responses;
 using QuizMaster.API.JwtFeatures;
 using QuizMaster.API.Models;
 using QuizMaster.API.Utilities.Constants;
+using QuizMaster.API.Data;
 
 namespace QuizMaster.API.Areas.Auth.Services;
 
 public class AuthService : IAuthService
 {
     private readonly UserManager<ApplicationUser> _userManager;
+    private readonly RoleManager<IdentityRole<Guid>> _roleManger;
+    private readonly ApplicationDbContext _context;
     private readonly ITokenService _tokenService;
 
-    public AuthService(UserManager<ApplicationUser> userManager, ITokenService tokenService)
+    public AuthService(UserManager<ApplicationUser> userManager, ITokenService tokenService, RoleManager<IdentityRole<Guid>> roleManager)
     {
         _userManager = userManager;
         _tokenService = tokenService;
+        _roleManger = roleManager;
     }
 
     public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
@@ -33,11 +37,17 @@ public class AuthService : IAuthService
             NormalizedUserName = request.Email.ToUpperInvariant()
         };
 
+        await using var transaction = await _context.Database.BeginTransactionAsync();
+
         var result = await _userManager.CreateAsync(user, request.Password);
         if (!result.Succeeded) throw new ArgumentException(string.Join(" | ", result.Errors.Select(e => e.Description)));
 
-        await _userManager.AddToRoleAsync(user, Roles.Student);
+        var roleResult = await _userManager.AddToRoleAsync(user, Roles.Student);
+        if (!roleResult.Succeeded)
+            throw new InvalidOperationException("Could not assign the student role.");
+
         var token = await _tokenService.GenerateTokenAsync(user);
+        await transaction.CommitAsync();
 
         return new AuthResponse { Token = token, Email = user.Email, FullName = $"{user.FirstName} {user.LastName}", Role = Roles.Student };
     }
@@ -93,12 +103,28 @@ public class AuthService : IAuthService
 
     public async Task ChangeUserRoleAsync(Guid userId, string newRole)
     {
+        await using var transaction = await _context.Database.BeginTransactionAsync();
         var user = await _userManager.FindByIdAsync(userId.ToString());
         if (user == null) throw new KeyNotFoundException("User not found.");
 
+        newRole = newRole.Trim();
+
+        if (!await _roleManger.RoleExistsAsync(newRole))
+            throw new ArgumentException("Unknown Role.");
         var currentRoles = await _userManager.GetRolesAsync(user);
-        await _userManager.RemoveFromRolesAsync(user, currentRoles);
-        await _userManager.AddToRoleAsync(user, newRole);
+        var removed = await _userManager.RemoveFromRolesAsync(user, currentRoles);
+        if (!removed.Succeeded)
+            throw new InvalidOperationException("Could not remove the current role.");
+
+        var added = await _userManager.AddToRoleAsync(user, newRole);
+        if (!added.Succeeded)
+            throw new InvalidOperationException("Could not assign the new role.");
+
+        var stampUpdated = await _userManager.UpdateSecurityStampAsync(user);
+        if (!stampUpdated.Succeeded)
+            throw new InvalidOperationException("Could not update the user's session.");
+
+        await transaction.CommitAsync();
     }
 
     public async Task ToggleUserStatusAsync(Guid userId)

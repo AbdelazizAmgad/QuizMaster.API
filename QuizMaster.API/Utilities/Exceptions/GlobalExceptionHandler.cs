@@ -36,6 +36,9 @@ namespace QuizMaster.API.Utilities.Exceptions
                     (StatusCodes.Status400BadRequest,
                     "Bad Request"),
 
+                ConflictException =>
+                    (StatusCodes.Status409Conflict, "Conflict"),
+
                 InvalidOperationException =>
                     (StatusCodes.Status400BadRequest,
                     "Invalid Operation"),

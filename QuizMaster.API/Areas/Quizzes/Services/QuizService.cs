@@ -129,9 +129,7 @@ namespace QuizMaster.API.Areas.Quizzes.Services
             await using var transaction =
                 await _context.Database.BeginTransactionAsync();
 
-            var quiz = await _context.Quizzes
-                .FromSqlInterpolated(
-                    $"SELECT * FROM [Quizzes] WITH (UPDLOCK, HOLDLOCK) WHERE [Id] = {quizId}")
+            var quiz = await _context.QuizForUpdate(quizId)
                 .Include(q => q.Course)
                 .FirstOrDefaultAsync();
 
@@ -197,9 +195,11 @@ namespace QuizMaster.API.Areas.Quizzes.Services
             Guid quizId,
             Guid instructorId)
         {
-            var quiz = await _context.Quizzes
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            var quiz = await _context.QuizForUpdate(quizId)
                 .Include(q => q.Course)
-                .FirstOrDefaultAsync(q => q.Id == quizId);
+                .FirstOrDefaultAsync();
 
             if (quiz == null)
                 throw new KeyNotFoundException(
@@ -219,6 +219,7 @@ namespace QuizMaster.API.Areas.Quizzes.Services
             _context.Quizzes.Remove(quiz);
 
             await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
         }
 
         // Validate Course Access

@@ -73,25 +73,22 @@ namespace QuizMaster.API.Areas.Enrollments.Services
             };
         }
 
-        public async Task<List<EnrollmentResponse>> GetMyCoursesAsync(
-            Guid studentId)
+        public async Task<List<EnrollmentResponse>> GetMyCoursesAsync(Guid studentId)
         {
-            var enrollments = await _context.Enrollments
-                .Include(e => e.Course)
-                .Include(e => e.Student)
+            return await _context.Enrollments
+                .AsNoTracking()
                 .Where(e => e.StudentId == studentId)
+                .Select(e => new EnrollmentResponse
+                {
+                    Id = e.Id,
+                    CourseId = e.CourseId,
+                    CourseTitle = e.Course!.Title,
+                    JoinCode = e.Course.JoinCode,
+                    StudentId = e.StudentId,
+                    StudentName = e.Student!.FirstName + " " + e.Student.LastName,
+                    EnrolledAt = e.EnrolledAt
+                })
                 .ToListAsync();
-
-            return enrollments.Select(e => new EnrollmentResponse
-            {
-                Id = e.Id,
-                CourseId = e.CourseId,
-                CourseTitle = e.Course.Title,
-                JoinCode = e.Course.JoinCode,
-                StudentId = e.StudentId,
-                StudentName = $"{e.Student.FirstName} {e.Student.LastName}",
-                EnrolledAt = e.EnrolledAt
-            }).ToList();
         }
     }
 }

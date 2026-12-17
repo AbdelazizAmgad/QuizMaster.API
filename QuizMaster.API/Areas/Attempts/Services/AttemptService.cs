@@ -4,7 +4,7 @@ using QuizMaster.API.Areas.Quizzes.DTOs.Responses;
 using QuizMaster.API.Data;
 using QuizMaster.API.Models;
 using QuizMaster.API.Utilities.Exceptions;
-using QuizMaster.API.Areas.Attempts.DTOs.Requests;
+using QuizMaster.API.Areas.Attempts.DTOs.Requests;  
 
 namespace QuizMaster.API.Areas.Attempts.Services
 {
@@ -25,9 +25,7 @@ namespace QuizMaster.API.Areas.Attempts.Services
                 await _context.Database.BeginTransactionAsync();
 
             // 1. Get Quiz and prevent concurrent starts
-            var quiz = await _context.Quizzes
-                .FromSqlInterpolated(
-                    $"SELECT * FROM [Quizzes] WITH (UPDLOCK, HOLDLOCK) WHERE [Id] = {quizId}")
+            var quiz = await _context.QuizForUpdate(quizId)
                 .AsNoTracking()
                 .FirstOrDefaultAsync();
 
