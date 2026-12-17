@@ -15,11 +15,15 @@ public class AuthService : IAuthService
     private readonly ApplicationDbContext _context;
     private readonly ITokenService _tokenService;
 
-    public AuthService(UserManager<ApplicationUser> userManager, ITokenService tokenService, RoleManager<IdentityRole<Guid>> roleManager)
+    public AuthService(UserManager<ApplicationUser> userManager,
+        ITokenService tokenService,
+        RoleManager<IdentityRole<Guid>> roleManager,
+        ApplicationDbContext context)
     {
         _userManager = userManager;
         _tokenService = tokenService;
         _roleManger = roleManager;
+        _context = context;
     }
 
     public async Task<AuthResponse> RegisterAsync(RegisterRequest request)
@@ -112,6 +116,8 @@ public class AuthService : IAuthService
         if (!await _roleManger.RoleExistsAsync(newRole))
             throw new ArgumentException("Unknown Role.");
         var currentRoles = await _userManager.GetRolesAsync(user);
+        if (currentRoles.Count == 1 && string.Equals(currentRoles[0], newRole, StringComparison.OrdinalIgnoreCase))
+            return;
         var removed = await _userManager.RemoveFromRolesAsync(user, currentRoles);
         if (!removed.Succeeded)
             throw new InvalidOperationException("Could not remove the current role.");
